@@ -3,6 +3,11 @@ import cors from "cors";
 import { RAGSystem } from "../RAG.js";
 import { HumanMessage, AIMessage } from "@langchain/core/messages";
 import { runIngestion } from "../injest.js";
+import { createRequire } from 'module';
+
+var require = createRequire(import.meta.url);
+var module = { exports: {} };
+
 const app = express();
 
 const allowedOrigins = [process.env.FRONTEND_BASE_URL, "http://127.0.0.1:5500"];
@@ -141,4 +146,4 @@ const startServer = async () => {
 // 4. Call the startup function
 startServer();
 
-export default app;
+export default app;                                                                                                                                                                                                       
